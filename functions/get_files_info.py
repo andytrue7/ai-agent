@@ -1,6 +1,23 @@
 
 import os
 
+schema_get_files_info = {
+    "type": "function",
+    "function": {
+        "name": "get_files_info",
+        "description": "Get information about files in a directory",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)"
+                },
+            },
+        },
+    },
+}
+
 
 def get_files_info(working_directory: str, directory: str = ".") -> str:
     try:

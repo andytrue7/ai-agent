@@ -2,6 +2,24 @@ import os
 
 from config import MAX_CHARS
 
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Get the content of a file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The path to the file"
+                }
+            },
+            "required": ["file_path"]
+        }
+    }
+}
+
 def get_file_content(working_directory: str, file_path: str) -> str:
     try:
         abs_working_directory = os.path.abspath(working_directory)
